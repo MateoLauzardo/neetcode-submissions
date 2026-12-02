@@ -1,0 +1,15 @@
+class Solution:
+    def carFleet(self, target: int, position: List[int], speed: List[int]) -> int:
+
+        stack = [] 
+
+        # { (1,3) (4,2)  } -> (2,4) (1,3)
+        cars = sorted(zip(position, speed), reverse = True)
+
+        for p, s in cars:
+            stack.append((target - p) / s)
+
+            if len(stack) >= 2 and stack[-1] <= stack[-2]:
+                stack.pop() 
+            
+        return len(stack)
